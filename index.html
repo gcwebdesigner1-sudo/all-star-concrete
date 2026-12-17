@@ -343,7 +343,7 @@ footer a{color:#d9dbe0}
         <li><b>Hours</b>Monday to Friday, 8 am to 5 pm</li>
       </ul>
     </div>
-    <form class="reveal" action="mailto:info@allstarconcreteidaho.com" method="post" enctype="text/plain">
+    <form class="reveal" id="est">
       <div class="two">
         <label>Name<input name="name" autocomplete="name" required></label>
         <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
@@ -369,6 +369,7 @@ footer a{color:#d9dbe0}
 <div class="callbar"><a class="btn btn-red" href="tel:+12087790654">Call now</a><a class="btn btn-ghost" style="background:var(--ink)" href="sms:+12087790654">Text photos</a></div>
 <script>
 (function(){
+  var f=document.getElementById('est');f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),b='';d.forEach(function(v,k){b+=k+': '+v+'\n'});location.href='mailto:info@allstarconcreteidaho.com?subject='+encodeURIComponent('Estimate request')+'&body='+encodeURIComponent(b)});
   var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var els=document.querySelectorAll('.reveal');
   if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
